@@ -1,0 +1,22 @@
+﻿@model List<NotesApp.Models.Note>
+
+<h1>Заметки</h1>
+<a href="/Notes/Create">Создать новую заметку</a>
+<table border="1" cellpadding="5" style="margin-top:10px;">
+    <tr>
+        <th>ID</th>
+        <th>Контент</th>
+        <th>Действия</th>
+    </tr>
+    @foreach (var note in Model)
+    {
+        <tr>
+            <td>@note.Id</td>
+            <td>@note.Content</td>
+            <td>
+                <a href="/Notes/Edit/@note.Id">Редактировать</a> |
+                <a href="/Notes/Delete/@note.Id">Удалить</a>
+            </td>
+        </tr>
+    }
+</table>

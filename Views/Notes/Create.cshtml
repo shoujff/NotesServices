@@ -1,0 +1,8 @@
+﻿@model NotesApp.Models.Note
+
+<h1>Создать заметку</h1>
+<form method="post">
+    <textarea asp-for="Content" rows="5" cols="50"></textarea><br />
+    <button type="submit">Сохранить</button>
+</form>
+<a href="/Notes">Назад</a>
