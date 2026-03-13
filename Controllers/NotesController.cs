@@ -1,21 +1,21 @@
 using Microsoft.AspNetCore.Mvc;
 using NotesApp.Models;
-using NotesApp.Services;
+using NotesApp.Data;
 
 namespace NotesApp.Controllers
 {
     public class NotesController : Controller
     {
-        private readonly NoteService _noteService;
+        private readonly NotesContext _context;
 
-        public NotesController(NoteService noteService)
+        public NotesController(NotesContext context)
         {
-            _noteService = noteService;
+            _context = context;
         }
 
         public IActionResult Index()
         {
-            var notes = _noteService.GetAll();
+            var notes = _context.Notes.ToList();
             return View(notes);
         }
 
@@ -29,7 +29,8 @@ namespace NotesApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                _noteService.Add(note);
+                _context.Add(note);
+                _context.SaveChanges();
                 return RedirectToAction("Index");
             }
             return View(note);
@@ -37,7 +38,7 @@ namespace NotesApp.Controllers
 
         public IActionResult Edit(int id)
         {
-            var note = _noteService.GetById(id);
+            var note = _context.Notes.Find(id);
             if (note == null)
                 return NotFound();
             return View(note);
@@ -48,7 +49,8 @@ namespace NotesApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                _noteService.Update(note);
+                _context.Notes.Update(note);
+                _context.SaveChanges();
                 return RedirectToAction("Index");
             }
             return View(note);
@@ -56,7 +58,7 @@ namespace NotesApp.Controllers
 
         public IActionResult Delete(int id)
         {
-            var note = _noteService.GetById(id);
+            var note = _context.Notes.Find(id);
             if (note == null)
                 return NotFound();
             return View(note);
@@ -65,7 +67,13 @@ namespace NotesApp.Controllers
         [HttpPost, ActionName("Delete")]
         public IActionResult DeleteConfirmed(int id)
         {
-            _noteService.Delete(id);
+            var note = _context.Notes.Find(id);
+            if (note != null)
+            {
+                _context.Notes.Remove(note);
+                _context.SaveChanges();
+            }
+          
             return RedirectToAction("Index");
         }
     }
